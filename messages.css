@@ -1,0 +1,139 @@
+/* ============================================
+   MESSAGES.CSS — Random Love Messages
+   ============================================ */
+
+.messages-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px 60px;
+  gap: 24px;
+  text-align: center;
+}
+
+.msg-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 7vw, 2.8rem);
+  color: var(--pink-light);
+  text-shadow: 0 0 30px rgba(255,143,171,0.4);
+  animation: fadeIn 0.5s ease;
+}
+
+.msg-subtitle {
+  font-size: 0.95rem;
+  color: rgba(255,214,231,0.55);
+  margin-top: -8px;
+  animation: fadeIn 0.5s 0.15s ease both;
+}
+
+/* ── Message Card ── */
+.message-card {
+  width: 100%;
+  max-width: 440px;
+  min-height: 160px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,143,171,0.25);
+  border-radius: 24px;
+  padding: 32px 28px;
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  transition: transform 0.35s cubic-bezier(.36,.07,.19,.97), opacity 0.2s;
+  animation: fadeIn 0.5s 0.3s ease both;
+}
+
+.message-card.pop {
+  animation: pop 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.9); opacity:0; }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); opacity:1; }
+}
+
+.msg-emoji {
+  font-size: 2.8rem;
+  animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  30%      { transform: rotate(-14deg) scale(1.15); }
+  70%      { transform: rotate(14deg) scale(1.15); }
+}
+
+.msg-body {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--pink-light);
+}
+
+/* ── Love Button ── */
+.love-btn {
+  position: relative;
+  padding: 18px 52px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--purple-deep));
+  cursor: pointer;
+  box-shadow: 0 6px 30px rgba(255,77,109,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+  animation: fadeIn 0.5s 0.45s ease both;
+}
+
+.love-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  border-radius: 50px;
+}
+
+.love-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 40px rgba(255,77,109,0.55);
+}
+.love-btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Counter ── */
+.counter-wrap {
+  font-size: 0.85rem;
+  color: rgba(255,214,231,0.45);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: fadeIn 0.5s 0.55s ease both;
+}
+
+.counter {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--pink-mid);
+}
+
+.next-section {
+  margin-top: 8px;
+  animation: fadeIn 0.5s 0.65s ease both;
+}
+
+@media (max-width: 480px) {
+  .message-card { padding: 24px 20px; }
+  .love-btn { padding: 16px 40px; }
+}

@@ -1,0 +1,174 @@
+/* ============================================
+   GLOBAL.CSS — Shared Styles & Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --pink-light:   #ffd6e7;
+  --pink-mid:     #ff8fab;
+  --pink-deep:    #e63980;
+  --purple-light: #e8d5f5;
+  --purple-mid:   #c77dff;
+  --purple-deep:  #7b2d8b;
+  --rose:         #ff4d6d;
+  --cream:        #fff5f8;
+  --dark:         #1a0a12;
+  --card-bg:      rgba(255,255,255,0.12);
+  --card-border:  rgba(255,182,210,0.3);
+  --shadow:       0 8px 40px rgba(230,57,128,0.2);
+  --radius:       20px;
+  --font-display: 'Pacifico', cursive;
+  --font-body:    'Nunito', sans-serif;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a0a12 0%, #2d1130 40%, #1a0820 100%);
+  color: var(--pink-light);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Background Canvas (hearts) ── */
+#heartCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── Music Toggle ── */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,143,171,0.2);
+  border: 1.5px solid var(--pink-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s, background 0.3s;
+  user-select: none;
+}
+.music-toggle:hover { transform: scale(1.15); background: rgba(255,143,171,0.35); }
+.music-toggle.playing { animation: spin 4s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Top Nav ── */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(26,8,18,0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,143,171,0.15);
+}
+
+.back-btn {
+  text-decoration: none;
+  color: var(--pink-mid);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.back-btn:hover { color: var(--pink-light); }
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--pink-light);
+  margin-left: auto;
+  margin-right: 56px;
+}
+
+/* ── Progress Bar ── */
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,143,171,0.15);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-deep), var(--purple-mid));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+.step-label {
+  font-size: 0.8rem;
+  color: var(--purple-mid);
+  white-space: nowrap;
+  margin-right: 56px;
+}
+
+/* ── Shared Button Styles ── */
+.next-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(230,57,128,0.35);
+}
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(230,57,128,0.5);
+}
+.next-btn:active { transform: translateY(0); }
+
+/* ── Glass Card ── */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(16px);
+  padding: 28px;
+}
+
+/* ── Fade-in animation ── */
+.fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .top-nav { padding: 10px 14px; }
+  .page-title { font-size: 0.85rem; }
+}

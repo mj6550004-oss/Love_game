@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Game 💕</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/welcome.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="heartCanvas"></canvas>
+
+  <div class="music-toggle" id="musicToggle" title="Toggle Music">
+    🎵
+  </div>
+
+  <div class="welcome-container">
+    <div class="badge">Made with Mikku 💖 for you my Boondie ka laddu</div>
+    <h1 class="main-title">Welcome to the<br/><span class="highlight">Love Game</span> ❤️</h1>
+    <p class="subtitle">A tiny universe built just for you and me.<br/>Ready to feel the magic?</p>
+
+    <button class="start-btn" onclick="window.location.href='quiz.html'">
+      <span>Start the Game</span>
+      <div class="btn-glow"></div>
+    </button>
+
+    <div class="hint">✨ Turn on sound for the full experience</div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script src="js/hearts.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>

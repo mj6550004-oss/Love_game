@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Final Surprise 🎁</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/surprise.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="heartCanvas"></canvas>
+  <div class="music-toggle" id="musicToggle">🎵</div>
+
+  <nav class="top-nav">
+    <a href="messages.html" class="back-btn">← Back</a>
+  </nav>
+
+  <div class="surprise-container" id="surpriseContainer">
+    <div class="gift-stage" id="giftStage">
+      <div class="gift-box" id="giftBox">🎁</div>
+      <h2 class="gift-label">Your Final Surprise Awaits...</h2>
+      <button class="open-btn" id="openBtn" onclick="openSurprise()">Open Me 💝</button>
+    </div>
+
+    <div class="letter-stage hidden" id="letterStage">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="letter" id="letter">
+            <h2 class="letter-title">A note from me to you 💌</h2>
+            <p class="letter-line" style="--i:0">I don't even know where to start, because everything about you feels like something I want to hold onto forever. You've become such a soft, safe place in my life — the kind of person I didn't even realize I needed until you were here.</p>
+            <p class="letter-line" style="--i:1">Having you in my life just feels… right. Like, you've become such an important part of my everyday without me even realizing when that happened. You make things feel easier somehow, even on days when everything else is a mess.</p>
+            <p class="letter-line" style="--i:2">I really appreciate the way you care about me. The small things you do, the way you listen, the way you just get me sometimes — it means more than I say. I might not always express it perfectly, but it genuinely matters a lot.</p>
+            <p class="letter-line" style="--i:3">And honestly, it's not just the big things, it's everything about you. The way you smile, the way you talk, even the random little things you do — they all stay with me.</p>
+            <p class="letter-line" style="--i:4">I care about you a lot. Like… more than I probably show sometimes. And I just want you to know that I'm here for you too, in the same way you're there for me.</p>
+            <p class="letter-line" style="--i:5">You're not just someone I love… you're someone I deeply care about, someone I want to protect, support, and grow with. No matter what happens, I'll always be here for you — cheering you on, holding your hand, and reminding you how amazing you are.</p>
+            <p class="letter-line" style="--i:6">I'm really, really grateful for you. 💕</p>
+            <p class="letter-line" style="--i:7">And if I had to choose again, I'd still choose you. Every single time.</p>
+            <p class="letter-sig" style="--i:8">Forever yours,<br/><strong>Mikku 💕</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="confetti-area" id="confettiArea"></div>
+
+      <button class="restart-btn" onclick="window.location.href='index.html'">
+        Play Again 🔁
+      </button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script src="js/hearts.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/surprise.js"></script>
+</body>
+</html>
+<div class=""></div>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scratch Card 💌</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/game.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="heartCanvas"></canvas>
+  <div class="music-toggle" id="musicToggle">🎵</div>
+
+  <nav class="top-nav">
+    <a href="quiz.html" class="back-btn">← Back</a>
+    <span class="page-title">Mini Game 2</span>
+  </nav>
+
+  <div class="game-container">
+    <div class="game-header">
+      <h1>Scratch to Reveal 🪄</h1>
+      <p>Scratch the card below to uncover a secret message from the heart...</p>
+    </div>
+
+    <div class="scratch-wrapper">
+      <div class="scratch-card-reveal" id="revealMessage">
+        <div class="reveal-content">
+          <span class="reveal-emoji" id="revealEmoji">💖</span>
+          <p id="revealText">Loading love...</p>
+        </div>
+      </div>
+      <canvas id="scratchCanvas" width="340" height="200"></canvas>
+      <div class="scratch-hint" id="scratchHint">👆 Scratch here!</div>
+    </div>
+
+    <div class="scratch-progress">
+      <div class="progress-label">Scratched: <span id="pct">0</span>%</div>
+      <div class="scratch-bar"><div id="scratchFill" class="scratch-fill"></div></div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">Try Another 🎲</button>
+
+    <div class="next-section">
+      <button class="next-btn" onclick="window.location.href='messages.html'">
+        Random Love Messages →
+      </button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script src="js/hearts.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/scratch.js"></script>
+</body>
+</html>
